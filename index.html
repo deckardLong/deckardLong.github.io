@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Nguyen Ho Giang Long — AI Engineer</title>
-<meta name="description" content="Nguyen Ho Giang Long — Computer Science student & AI Engineer intern candidate in Ho Chi Minh City. RAG systems, retrieval tuning, RAGAS evaluation pipelines and FastAPI services." />
+<meta name="description" content="Nguyen Ho Giang Long — AI Engineer (Fresher / Junior) in Ho Chi Minh City — Computer Science student at HCMOU. RAG systems, retrieval tuning, RAGAS evaluation pipelines and FastAPI services." />
 <meta name="theme-color" content="#050714" />
 <meta property="og:title" content="Nguyen Ho Giang Long — AI Engineer" />
 <meta property="og:description" content="End-to-end RAG systems: retrieval tuning, hybrid search, reranking, automated evaluation and FastAPI services." />
@@ -121,7 +121,7 @@
 
         <div class="hero-subline hero-in" style="animation-delay:.9s">
           <span class="arrow">▸</span>
-          <span data-typed>AI Engineer Intern</span><span class="typed-cursor"></span>
+          <span data-typed>Fresher / Junior AI Engineer</span><span class="typed-cursor"></span>
         </div>
 
         <p class="hero-desc hero-in" style="animation-delay:1.05s">
@@ -399,18 +399,50 @@
     <div class="section-head reveal">
       <div>
         <div class="section-tag"><span class="square"></span>03 / Selected work</div>
-        <h2>Three systems, <span class="gradient">measured end-to-end</span></h2>
+        <h2>Four systems, <span class="gradient">measured end-to-end</span></h2>
       </div>
-      <div class="section-meta">RAG · Multi-agent · NLP &amp; XAI</div>
+      <div class="section-meta">Competition · RAG · Multi-agent · NLP &amp; XAI</div>
     </div>
 
     <div class="projects-stack">
-      <!-- 01 · AURELIA -->
+      <!-- 01 · AI Guru Stage 3 — Multilingual Medical Retrieval -->
+      <article class="project-card tint-violet reveal">
+        <div class="project-img-wrap">
+          <span class="project-cat">Competition · AI Guru Stage 3</span>
+          <span class="project-date">Oct 2026</span>
+          <span class="project-num">01</span>
+          <img loading="lazy" decoding="async" class="focus-center" src="assets/projects/r2ai-pipeline.svg" alt="Retrieval pipeline diagram: Vietnamese query → decompose → bge-m3 dense + sparse → Qdrant two-tier RRF → cross-encoder rerank → select → expand → validated submission" />
+        </div>
+        <div class="project-body">
+          <h3>Multilingual Medical Retrieval<small>AI Guru Stage 3 (R2AI 2026) — Vietnamese queries over VI / EN / ZH medical documents</small></h3>
+          <div class="project-metrics">
+            <div class="project-metric"><span class="v gradient">VI·EN·ZH</span><span class="l">Cross-lingual</span></div>
+            <div class="project-metric"><span class="v gradient">2-tier RRF</span><span class="l">Dense + sparse</span></div>
+            <div class="project-metric"><span class="v gradient">Top-80</span><span class="l">Cross-encoder rerank</span></div>
+          </div>
+          <ul class="project-feature-list">
+            <li>Competition retrieval system: <b>bge-m3 dense + sparse</b> hybrid search inside Qdrant, fused with <b>two-tier RRF</b> (per sub-query, then across sub-queries) in a single query call.</li>
+            <li>Rule-based <b>query decomposition</b> for multi-part questions and <b>bge-reranker-v2-m3</b> reranking of the top candidates; the reranked pool is cached so selection thresholds can be re-tuned without re-running the GPU.</li>
+            <li>Leaderboard-driven iteration: expanded chunks to ~600 words along source sentences to lift <b>chunk-F2</b>; idempotent, config-hashed indexing and a submission validator against the organisers' spec.</li>
+          </ul>
+          <div class="project-tech">
+            <span>bge-m3</span><span>bge-reranker-v2-m3</span><span>Qdrant</span><span>RRF</span><span>Docker</span><span>Kaggle</span><span>pytest</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/deckardLong/multilingual-medical-retrieval" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+              GitHub <span class="arr">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 · AURELIA -->
       <article class="project-card tint-mint reveal">
         <div class="project-img-wrap">
           <span class="project-cat">Medical RAG · Multi-agent</span>
           <span class="project-date">Nov 2026</span>
-          <span class="project-num">01</span>
+          <span class="project-num">02</span>
           <img loading="lazy" decoding="async" class="focus-right" src="assets/projects/aurelia-ui.png" alt="AURELIA web app — sign-in screen with the AURELIA jellyfish logo and feature list" />
         </div>
         <div class="project-body">
@@ -440,12 +472,12 @@
         </div>
       </article>
 
-      <!-- 02 · Research Paper Assistant -->
+      <!-- 03 · Research Paper Assistant -->
       <article class="project-card tint-violet reveal">
         <div class="project-img-wrap">
           <span class="project-cat">RAG · Retrieval tuning</span>
           <span class="project-date">Aug 2026</span>
-          <span class="project-num">02</span>
+          <span class="project-num">03</span>
           <img loading="lazy" decoding="async" src="assets/projects/research-ui.png" alt="Research Paper Assistant chat UI answering a question about BERT attention with cited references" />
         </div>
         <div class="project-body">
@@ -472,12 +504,12 @@
         </div>
       </article>
 
-      <!-- 03 · Vietnamese AI Text Detector -->
+      <!-- 04 · Vietnamese AI Text Detector -->
       <article class="project-card tint-cyan reveal">
         <div class="project-img-wrap">
           <span class="project-cat">NLP · Explainability</span>
           <span class="project-date">Jul 2026</span>
-          <span class="project-num">03</span>
+          <span class="project-num">04</span>
           <img loading="lazy" decoding="async" src="assets/projects/detector-xai.png" alt="Vietnamese AI text detector showing a human-vs-AI score bar and word-level attribution highlights" />
         </div>
         <div class="project-body">
@@ -563,13 +595,13 @@
     <div class="contact-card reveal">
       <div class="availability">
         <span class="ring"></span>
-        OPEN TO AI ENGINEER INTERNSHIPS
+        OPEN TO FRESHER / JUNIOR AI ENGINEER ROLES
       </div>
       <h2>Let's build AI that's <em>grounded.</em></h2>
       <p>Working on RAG, agents or LLM evaluation? I'd love to hear about the problem and help ship it.</p>
       <div class="contact-meta">
         <div class="item"><span class="v">Ho Chi Minh City</span><span class="l">Based in</span></div>
-        <div class="item"><span class="v mint">Internship</span><span class="l">Looking for</span></div>
+        <div class="item"><span class="v mint">Fresher · Junior</span><span class="l">Looking for</span></div>
         <div class="item"><span class="v">Onsite · Hybrid · Remote</span><span class="l">Open to</span></div>
       </div>
       <div class="contact-actions">

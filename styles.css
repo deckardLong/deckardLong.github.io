@@ -924,4 +924,6 @@ section { position: relative; z-index: 1; }
 
 /* per-image focal points */
 .project-img-wrap img.focus-right { object-position: 78% top; }
+.project-img-wrap img.focus-center { object-fit: contain; object-position: center; }
+.project-img-wrap:has(img.focus-center) { background: #0E1329; }
 .skill-stack, .skills-grid > * { min-width: 0; }

@@ -197,7 +197,7 @@ applyTheme(currentTheme());
 
 /* ---------- Typed roles (slower, calmer) ---------- */
 (() => {
-  const ROLES = ['AI Engineer Intern', 'RAG Systems Builder', 'LLM Evaluation · RAGAS', 'CS Student @ HCMOU'];
+  const ROLES = ['Fresher / Junior AI Engineer', 'RAG Systems Builder', 'LLM Evaluation · RAGAS', 'CS Student @ HCMOU'];
   const el = document.querySelector('[data-typed]');
   if (!el || STATIC_MOTION) return;
   let idx = 0, char = ROLES[0].length, deleting = false;

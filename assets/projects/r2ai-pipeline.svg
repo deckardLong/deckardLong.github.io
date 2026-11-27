@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="620" viewBox="180 160 1240 620" role="img" aria-label="Retrieval pipeline: Vietnamese query, decompose, bge-m3 dense and sparse encoding, Qdrant hybrid search with two-tier RRF, cross-encoder rerank, select, expand, submission">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A0F22"/>
+      <stop offset="100%" stop-color="#121733"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#FFFFFF" stroke-opacity="0.04"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8FA3C8"/>
+    </marker>
+    <style>
+      .t  { font-family: 'Segoe UI', -apple-system, Arial, sans-serif; fill: #E6ECFF; font-size: 34px; font-weight: 600; }
+      .s  { font-family: Consolas, 'JetBrains Mono', monospace; fill: #9AA8C7; font-size: 23px; }
+      .h  { font-family: Consolas, 'JetBrains Mono', monospace; fill: #7F8FB3; font-size: 24px; letter-spacing: 4px; }
+      .bx { fill: #151B3A; stroke-width: 2.5; }
+      .c  { stroke: #57BDDA; }
+      .v  { stroke: #9F86E0; }
+      .m  { stroke: #62CDBA; }
+      .ln { stroke: #8FA3C8; stroke-width: 2.5; fill: none; marker-end: url(#arr); }
+    </style>
+  </defs>
+
+
+  <text class="h" x="800" y="210" text-anchor="middle">QUERY (VI)  →  DOCS IN VI · EN · ZH</text>
+
+  <!-- row 1 -->
+  <rect class="bx c" x="225" y="270" width="250" height="150" rx="16"/>
+  <text class="t" x="350" y="337" text-anchor="middle">Query</text>
+  <text class="s" x="350" y="377" text-anchor="middle">Vietnamese</text>
+
+  <rect class="bx c" x="525" y="270" width="250" height="150" rx="16"/>
+  <text class="t" x="650" y="337" text-anchor="middle">Decompose</text>
+  <text class="s" x="650" y="377" text-anchor="middle">rule-based</text>
+
+  <rect class="bx v" x="825" y="270" width="250" height="150" rx="16"/>
+  <text class="t" x="950" y="337" text-anchor="middle">bge-m3</text>
+  <text class="s" x="950" y="377" text-anchor="middle">dense + sparse</text>
+
+  <rect class="bx v" x="1125" y="270" width="250" height="150" rx="16"/>
+  <text class="t" x="1250" y="337" text-anchor="middle">Qdrant</text>
+  <text class="s" x="1250" y="377" text-anchor="middle">2-tier RRF</text>
+
+  <path class="ln" d="M475 345H519"/>
+  <path class="ln" d="M775 345H819"/>
+  <path class="ln" d="M1075 345H1119"/>
+  <path class="ln" d="M1250 420V470H350V514"/>
+
+  <!-- row 2 -->
+  <rect class="bx v" x="225" y="520" width="250" height="150" rx="16"/>
+  <text class="t" x="350" y="587" text-anchor="middle">Rerank</text>
+  <text class="s" x="350" y="627" text-anchor="middle">cross-encoder</text>
+
+  <rect class="bx m" x="525" y="520" width="250" height="150" rx="16"/>
+  <text class="t" x="650" y="587" text-anchor="middle">Select</text>
+  <text class="s" x="650" y="627" text-anchor="middle">docs + chunks</text>
+
+  <rect class="bx m" x="825" y="520" width="250" height="150" rx="16"/>
+  <text class="t" x="950" y="587" text-anchor="middle">Expand</text>
+  <text class="s" x="950" y="627" text-anchor="middle">~600 words</text>
+
+  <rect class="bx m" x="1125" y="520" width="250" height="150" rx="16"/>
+  <text class="t" x="1250" y="587" text-anchor="middle">Submit</text>
+  <text class="s" x="1250" y="627" text-anchor="middle">validated .zip</text>
+
+  <path class="ln" d="M475 595H519"/>
+  <path class="ln" d="M775 595H819"/>
+  <path class="ln" d="M1075 595H1119"/>
+
+  <text class="h" x="800" y="740" text-anchor="middle">R2AI 2026 · AI GURU STAGE 3</text>
+</svg>

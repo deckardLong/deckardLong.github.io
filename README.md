@@ -1,6 +1,6 @@
 # deckardLong.github.io
 
-Personal portfolio of **Nguyen Ho Giang Long** — AI Engineer intern candidate (RAG systems, LLM agents, evaluation).
+Personal portfolio of **Nguyen Ho Giang Long** — AI Engineer (RAG systems, LLM agents, evaluation), open to Fresher / Junior roles.
 
 Live: https://deckardlong.github.io
 
