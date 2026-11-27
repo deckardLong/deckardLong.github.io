@@ -613,7 +613,7 @@ section { position: relative; z-index: 1; }
 }
 .marquee-track {
   display: flex; gap: 48px; white-space: nowrap; width: max-content;
-  animation: marquee 110s linear infinite; will-change: transform;
+  animation: marquee 65s linear infinite; will-change: transform;
 }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-item {
@@ -700,18 +700,18 @@ section { position: relative; z-index: 1; }
 .orbit-ring.r2 { width: 78%; }
 .orbit-ring.r3 { width: 100%; }
 /* each ring of nodes rotates as a group; nodes counter-rotate so icons stay upright */
-.orbit-group { position: absolute; inset: 0; animation: spin 90s linear infinite; will-change: transform; }
-.orbit-group.g2 { animation-duration: 140s; animation-direction: reverse; }
-.orbit-group.g3 { animation-duration: 200s; }
+.orbit-group { position: absolute; inset: 0; animation: spin 60s linear infinite; will-change: transform; }
+.orbit-group.g2 { animation-duration: 90s; animation-direction: reverse; }
+.orbit-group.g3 { animation-duration: 130s; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .orbit-node {
   position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
   background: var(--glass-strong); border: 1px solid var(--line-2);
   display: grid; place-items: center;
 }
-.orbit-node > span { display: grid; place-items: center; animation: spin 90s linear infinite reverse; }
-.orbit-group.g2 .orbit-node > span { animation: spin 140s linear infinite; }
-.orbit-group.g3 .orbit-node > span { animation: spin 200s linear infinite reverse; }
+.orbit-node > span { display: grid; place-items: center; animation: spin 60s linear infinite reverse; }
+.orbit-group.g2 .orbit-node > span { animation: spin 90s linear infinite; }
+.orbit-group.g3 .orbit-node > span { animation: spin 130s linear infinite reverse; }
 .orbit-node img { width: 22px; height: 22px; object-fit: contain; }
 
 /* =========================== Projects =========================== */
@@ -916,9 +916,10 @@ section { position: relative; z-index: 1; }
 @media (hover: none) { .cursor-glow { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .reveal, .skill-card .skill-chip, .hero-in { opacity: 1; transform: none; }
-  .hero-headline .line > span { transform: none; }
+  /* keep the slow ambient loops (orbit, marquee, pulses); drop only big movement */
+  html { scroll-behavior: auto; }
+  .reveal { transform: none; transition: opacity 0.9s ease; }
+  .hero-orb, .bg-math .eq { animation: none; }
 }
 
 /* per-image focal points */

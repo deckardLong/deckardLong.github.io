@@ -3,6 +3,10 @@
    ============================================================ */
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Ambient motion (canvases, orbit, marquee, log feed) is already slow and gentle, so it keeps running even when
+   the OS asks for reduced motion (Windows "Animation effects: off" triggers this). Only pointer-driven / large
+   movements are disabled under REDUCED_MOTION. Set STATIC_MOTION = REDUCED_MOTION to freeze everything instead. */
+const STATIC_MOTION = false;
 const root = document.documentElement;
 
 /* Shared run-state: heavy loops pause when the hero is off-screen or the tab is hidden */
@@ -159,7 +163,7 @@ applyTheme(currentTheme());
 /* ---------- Reveal on view ---------- */
 (() => {
   const els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || REDUCED_MOTION) { els.forEach((el) => el.classList.add('in')); return; }
+  if (!('IntersectionObserver' in window) || STATIC_MOTION) { els.forEach((el) => el.classList.add('in')); return; }
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -175,7 +179,7 @@ applyTheme(currentTheme());
     const val = el.dataset.value;
     const num = parseFloat(val.replace(/[^\d.]/g, ''));
     const suffix = val.replace(/[\d.,]/g, '');
-    if (REDUCED_MOTION) { el.textContent = val; return; }
+    if (STATIC_MOTION) { el.textContent = val; return; }
     const duration = 2600, start = performance.now();
     (function step(t) {
       const p = Math.min(1, (t - start) / duration);
@@ -195,7 +199,7 @@ applyTheme(currentTheme());
 (() => {
   const ROLES = ['AI Engineer Intern', 'RAG Systems Builder', 'LLM Evaluation · RAGAS', 'CS Student @ HCMOU'];
   const el = document.querySelector('[data-typed]');
-  if (!el || REDUCED_MOTION) return;
+  if (!el || STATIC_MOTION) return;
   let idx = 0, char = ROLES[0].length, deleting = false;
   function loop() {
     const cur = ROLES[idx];
@@ -326,7 +330,7 @@ if (!REDUCED_MOTION && !window.matchMedia('(hover: none)').matches) {
     while (body.children.length > max) body.firstElementChild.remove();
   }
   for (let k = 0; k < maxRows(); k++) addLine(false);
-  if (REDUCED_MOTION) return;
+  if (STATIC_MOTION) return;
   setInterval(() => { if (heroActive()) addLine(); }, 2800);
 })();
 
@@ -383,7 +387,7 @@ if (!REDUCED_MOTION && !window.matchMedia('(hover: none)').matches) {
     sparks.forEach((_, k) => draw(k));
   }
   tick();
-  if (!REDUCED_MOTION) setInterval(() => { if (heroActive()) tick(); }, 3200);
+  if (!STATIC_MOTION) setInterval(() => { if (heroActive()) tick(); }, 3200);
 })();
 
 /* ---------- Canvas helpers ---------- */
@@ -434,11 +438,11 @@ function glowSprite(rgb, size = 64) {
         vx: (Math.random() - 0.5) * 0.04, vy: (Math.random() - 0.5) * 0.04,
       });
     }
-    if (REDUCED_MOTION) frame(0);
+    if (STATIC_MOTION) frame(0);
   }
 
   function frame(now) {
-    if (!heroActive() && !REDUCED_MOTION) { running = false; return; }
+    if (!heroActive() && !STATIC_MOTION) { running = false; return; }
     ctx.clearRect(0, 0, W, H);
 
     // connections first (under the stars)
@@ -457,7 +461,7 @@ function glowSprite(rgb, size = 64) {
     }
 
     for (const s of stars) {
-      if (!REDUCED_MOTION) {
+      if (!STATIC_MOTION) {
         s.x += s.vx; s.y += s.vy;
         if (s.x < 0) s.x = W; else if (s.x > W) s.x = 0;
         if (s.y < 0) s.y = H; else if (s.y > H) s.y = 0;
@@ -476,7 +480,7 @@ function glowSprite(rgb, size = 64) {
     }
     ctx.globalAlpha = 1;
 
-    if (!REDUCED_MOTION) {
+    if (!STATIC_MOTION) {
       if (now - lastMeteor > nextMeteor) {
         const fromLeft = Math.random() < 0.5;
         meteors.push({
@@ -501,7 +505,7 @@ function glowSprite(rgb, size = 64) {
       requestAnimationFrame(frame);
     }
   }
-  function start() { if (!running && !REDUCED_MOTION && heroActive()) { running = true; requestAnimationFrame(frame); } }
+  function start() { if (!running && !STATIC_MOTION && heroActive()) { running = true; requestAnimationFrame(frame); } }
   wakers.push(start);
 
   window.addEventListener('mousemove', (e) => {
@@ -509,7 +513,7 @@ function glowSprite(rgb, size = 64) {
     mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
   }, { passive: true });
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
-  window.addEventListener('themechange', () => { buildSprites(); if (REDUCED_MOTION) frame(0); });
+  window.addEventListener('themechange', () => { buildSprites(); if (STATIC_MOTION) frame(0); });
   buildSprites(); resize(); start();
 })();
 
@@ -543,11 +547,11 @@ function glowSprite(rgb, size = 64) {
     for (let i = 0; i < 24; i++) {
       particles.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.08, vy: (Math.random() - 0.5) * 0.08, r: Math.random() * 1.1 + 0.4, a: Math.random() * 0.5 + 0.2 });
     }
-    if (REDUCED_MOTION) frame(performance.now());
+    if (STATIC_MOTION) frame(performance.now());
   }
 
   function frame(now) {
-    if (!heroActive() && !REDUCED_MOTION) { running = false; return; }
+    if (!heroActive() && !STATIC_MOTION) { running = false; return; }
     const t = (now - t0) / 1000;
     ctx.clearRect(0, 0, W, H);
 
@@ -586,7 +590,7 @@ function glowSprite(rgb, size = 64) {
       }
     }
 
-    if (!REDUCED_MOTION && now - lastSpawn > 260 && layers.length > 1) {
+    if (!STATIC_MOTION && now - lastSpawn > 260 && layers.length > 1) {
       const li = Math.floor(Math.random() * (layers.length - 1));
       const from = layers[li][Math.floor(Math.random() * layers[li].length)];
       const to = layers[li + 1][Math.floor(Math.random() * layers[li + 1].length)];
@@ -621,9 +625,9 @@ function glowSprite(rgb, size = 64) {
       }
     });
 
-    if (!REDUCED_MOTION) requestAnimationFrame(frame);
+    if (!STATIC_MOTION) requestAnimationFrame(frame);
   }
-  function start() { if (!running && !REDUCED_MOTION && heroActive()) { running = true; requestAnimationFrame(frame); } }
+  function start() { if (!running && !STATIC_MOTION && heroActive()) { running = true; requestAnimationFrame(frame); } }
   wakers.push(start);
 
   canvas.addEventListener('mousemove', (e) => {
@@ -632,7 +636,7 @@ function glowSprite(rgb, size = 64) {
   });
   canvas.addEventListener('mouseleave', () => { mouse.active = false; });
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
-  window.addEventListener('themechange', () => { buildSprites(); if (REDUCED_MOTION) frame(performance.now()); });
+  window.addEventListener('themechange', () => { buildSprites(); if (STATIC_MOTION) frame(performance.now()); });
   buildSprites(); resize(); start();
 })();
 
