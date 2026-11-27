@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nguyen Ho Giang Long — AI Engineer</title>
+<meta name="description" content="Nguyen Ho Giang Long — Computer Science student & AI Engineer intern candidate in Ho Chi Minh City. RAG systems, retrieval tuning, RAGAS evaluation pipelines and FastAPI services." />
+<meta name="theme-color" content="#050714" />
+<meta property="og:title" content="Nguyen Ho Giang Long — AI Engineer" />
+<meta property="og:description" content="End-to-end RAG systems: retrieval tuning, hybrid search, reranking, automated evaluation and FastAPI services." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://deckardlong.github.io" />
+<meta property="og:image" content="https://deckardlong.github.io/assets/projects/research-ui.png" />
+<link rel="canonical" href="https://deckardlong.github.io" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2357bdda'/%3E%3Cstop offset='1' stop-color='%239f86e0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='monospace' font-size='13' font-weight='700' fill='%23050714' text-anchor='middle'%3EGL%3C/text%3E%3C/svg%3E" />
+<script>
+  /* set theme before first paint — no flash */
+  (function () {
+    var d = document.documentElement, t = null;
+    d.classList.remove('no-js');
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    d.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-math" aria-hidden="true">
+  <span class="eq eq-1">RRF(<i>d</i>) = ∑ 1 / (<i>k</i> + rank<sub>i</sub>(<i>d</i>))</span>
+  <span class="eq eq-2">cos(<i>u,v</i>) = <i>u</i>·<i>v</i> / (‖<i>u</i>‖‖<i>v</i>‖)</span>
+  <span class="eq eq-3">Attention(<i>Q,K,V</i>) = softmax(<i>QK</i><sup>⊤</sup>/√<i>d<sub>k</sub></i>) <i>V</i></span>
+  <span class="eq eq-4">BM25 = ∑ IDF·<i>f</i>(<i>k</i><sub>1</sub>+1) / (<i>f</i> + <i>k</i><sub>1</sub>·…)</span>
+  <span class="eq eq-5"><i>F</i><sub>1</sub> = 2·<i>PR</i> / (<i>P</i>+<i>R</i>)</span>
+  <span class="eq eq-6"><i>p</i>(<i>y</i>∣<i>x</i>) = softmax(<i>Wx</i> + <i>b</i>)</span>
+  <span class="eq eq-7">IG<sub>i</sub>(<i>x</i>) = (<i>x</i><sub>i</sub>−<i>x′</i><sub>i</sub>) ∫ ∂<i>F</i>/∂<i>x</i><sub>i</sub> dα</span>
+  <span class="eq eq-8">recall@<i>k</i> = |rel ∩ top<sub>k</sub>| / |rel|</span>
+  <span class="eq eq-9"><i>H</i>(<i>p,q</i>) = −∑ <i>p</i><sub>i</sub> log <i>q</i><sub>i</sub></span>
+  <span class="eq eq-10"><i>ŷ</i> = arg max <i>P</i>(<i>y</i>∣<i>x</i>; θ)</span>
+  <span class="eq eq-11">faithfulness = |supported| / |claims|</span>
+  <span class="eq eq-12">θ<sub>t+1</sub> = θ<sub>t</sub> − η ∇<i>L</i>(θ<sub>t</sub>)</span>
+</div>
+<div class="cursor-glow"></div>
+<div class="scroll-progress"></div>
+
+<!-- ================ NAV ================ -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="logo" aria-label="Back to top">
+      <span class="logo-mark">GL</span>
+      <span>Giang Long</span>
+    </a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a class="nav-link" data-target="about" href="#about">about</a>
+        <a class="nav-link" data-target="skills" href="#skills">skills</a>
+        <a class="nav-link" data-target="projects" href="#projects">projects</a>
+        <a class="nav-link" data-target="education" href="#education">education</a>
+        <a class="nav-link" data-target="contact" href="#contact">contact</a>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================ MOBILE MENU ================ -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav class="mobile-menu-inner">
+    <a class="m-link" data-target="about" href="#about"><span class="idx">01</span><span>about</span><span class="m-arrow">→</span></a>
+    <a class="m-link" data-target="skills" href="#skills"><span class="idx">02</span><span>skills</span><span class="m-arrow">→</span></a>
+    <a class="m-link" data-target="projects" href="#projects"><span class="idx">03</span><span>projects</span><span class="m-arrow">→</span></a>
+    <a class="m-link" data-target="education" href="#education"><span class="idx">04</span><span>education</span><span class="m-arrow">→</span></a>
+    <a class="m-link" data-target="contact" href="#contact"><span class="idx">05</span><span>contact</span><span class="m-arrow">→</span></a>
+    <div class="m-channels">
+      <a href="mailto:gianglong311005@gmail.com">email</a>
+      <a href="https://www.linkedin.com/in/nguyen-long-280090321/" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://github.com/deckardLong" target="_blank" rel="noopener">github</a>
+    </div>
+  </nav>
+</div>
+
+<!-- ================ HERO ================ -->
+<section id="about" class="hero">
+  <a id="top"></a>
+  <canvas id="hero-bg-canvas" aria-hidden="true"></canvas>
+  <div class="hero-orb"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-status hero-in" style="animation-delay:.05s">
+          <span class="avatar">GL</span>
+          <span>Nguyen Ho Giang Long</span>
+          <span class="sep">/</span>
+          <span>Ho Chi Minh City, VN</span>
+          <span class="ring"></span>
+        </div>
+
+        <div class="hero-name hero-in" style="animation-delay:.12s">RAG SYSTEMS · LLM AGENTS · EVALUATION · FASTAPI</div>
+
+        <h1 class="hero-headline">
+          <span class="line"><span>Building</span></span>
+          <span class="line"><span><em>retrieval</em> systems</span></span>
+          <span class="line"><span>that ground</span></span>
+          <span class="line"><span><em>every answer.</em></span></span>
+        </h1>
+
+        <div class="hero-subline hero-in" style="animation-delay:.9s">
+          <span class="arrow">▸</span>
+          <span data-typed>AI Engineer Intern</span><span class="typed-cursor"></span>
+        </div>
+
+        <p class="hero-desc hero-in" style="animation-delay:1.05s">
+          Computer Science student building <b>RAG systems</b> end-to-end — retrieval tuning
+          (chunking, embedding, hybrid search, reranking), <b>automated evaluation pipelines</b>
+          with RAGAS, and <b>FastAPI</b> services. I experiment methodically on data &amp; retrieval
+          pipelines and document findings for handoff.
+        </p>
+
+        <div class="hero-ctas hero-in" style="animation-delay:1.2s">
+          <a class="btn btn-primary" href="#projects">
+            See my projects
+            <span class="btn-arrow">↗</span>
+          </a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+
+        <div class="hero-stats hero-in" style="animation-delay:1.35s">
+          <div class="hero-stat">
+            <div class="num" data-value="101K+">0</div>
+            <div class="lbl">Chunks tuned</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" data-value="3M">0</div>
+            <div class="lbl">Medical chunks</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" data-value="93%">0</div>
+            <div class="lbl">Detector accuracy</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" data-value="3">0</div>
+            <div class="lbl">AI agents in parallel</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right hero-in" style="animation-delay:.5s">
+        <div class="hero-chip chip-1"><span class="dot"></span>ollama · qwen2.5</div>
+        <div class="hero-chip chip-2"><span class="dot violet"></span>LangGraph agent</div>
+        <div class="hero-chip chip-3"><span class="dot mint"></span>qdrant · bge-m3</div>
+        <div class="hero-chip chip-4"><span class="dot amber"></span>fastapi:8000 ✓</div>
+
+        <div class="console">
+          <div class="console-head">
+            <div class="console-dots"><span></span><span></span><span></span></div>
+            <div class="console-title">long@rag-lab · <b>~/retrieval/eval</b></div>
+            <div class="console-tag"><span class="pip"></span>LIVE</div>
+          </div>
+
+          <div class="console-metrics">
+            <div class="metric-cell">
+              <div class="lbl">Recall@10</div>
+              <div class="val"><span id="m-rec">0.91</span></div>
+              <svg class="spark" id="spark-1" viewBox="0 0 50 18" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="metric-cell">
+              <div class="lbl">Faithful</div>
+              <div class="val"><span id="m-fai">0.88</span></div>
+              <svg class="spark" id="spark-2" viewBox="0 0 50 18" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="metric-cell">
+              <div class="lbl">Latency</div>
+              <div class="val"><span id="m-lat">640</span><span class="unit">ms</span></div>
+              <svg class="spark" id="spark-3" viewBox="0 0 50 18" preserveAspectRatio="none"></svg>
+            </div>
+            <div class="metric-cell">
+              <div class="lbl">Ctx prec.</div>
+              <div class="val"><span id="m-ctx">0.84</span></div>
+              <svg class="spark" id="spark-4" viewBox="0 0 50 18" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+
+          <div class="console-net">
+            <span class="net-label tl"><span style="color:var(--cyan)">●</span> retrieve → rerank → grade</span>
+            <span class="net-label tr" id="loss-readout">score · 0.912</span>
+            <canvas id="hero-canvas" aria-hidden="true"></canvas>
+            <span class="net-label bl">BM25 <span class="c">+</span> DENSE <span class="c">→</span> RRF</span>
+            <span class="net-label br" id="epoch-readout">query 1/∞</span>
+          </div>
+
+          <div class="console-log" id="terminal-body"></div>
+
+          <div class="console-foot">
+            <span class="seg ok"><span class="lbl">●</span><span class="v">healthy</span></span>
+            <span class="seg hide-sm"><span class="lbl">llm</span><span class="v">local</span></span>
+            <span class="seg"><span class="lbl">eval</span><span class="v">ragas</span></span>
+            <span class="grow"></span>
+            <span class="seg"><span class="lbl">queries</span><span class="v" id="m-q" style="color:var(--cyan)">1,284</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <span class="rail"></span>
+  </div>
+</section>
+
+<!-- ================ MARQUEE ================ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/python.png" alt=""/>Python</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/langchain.png" alt=""/>LangChain</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/langgraph.png" alt=""/>LangGraph</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" class="mono-ic" src="assets/skills/ollama.svg" alt=""/>Ollama</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/googlegemini.svg" alt=""/>Gemini</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/chromadb.png" alt=""/>ChromaDB</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/huggingface.svg" alt=""/>Hugging Face</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/pytorch.svg" alt=""/>PyTorch</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/fastapi.png" alt=""/>FastAPI</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/docker.png" alt=""/>Docker</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/postgresql.svg" alt=""/>PostgreSQL</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/react.svg" alt=""/>React</span>
+    <!-- duplicate set for seamless loop -->
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/python.png" alt=""/>Python</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/langchain.png" alt=""/>LangChain</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/langgraph.png" alt=""/>LangGraph</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" class="mono-ic" src="assets/skills/ollama.svg" alt=""/>Ollama</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/googlegemini.svg" alt=""/>Gemini</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/chromadb.png" alt=""/>ChromaDB</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/huggingface.svg" alt=""/>Hugging Face</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/pytorch.svg" alt=""/>PyTorch</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/fastapi.png" alt=""/>FastAPI</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/docker.png" alt=""/>Docker</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/postgresql.svg" alt=""/>PostgreSQL</span>
+    <span class="marquee-item"><img loading="lazy" decoding="async" src="assets/skills/react.svg" alt=""/>React</span>
+  </div>
+</div>
+
+<!-- ================ SKILLS ================ -->
+<section id="skills" class="section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-tag"><span class="square"></span>02 / Toolkit</div>
+        <h2>The stack behind <span class="gradient">grounded AI</span></h2>
+      </div>
+      <div class="section-meta">retrieval · agents · evaluation · serving</div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-stack">
+        <div class="skill-card reveal">
+          <div class="skill-card-head">
+            <h3><span class="dot-icon"></span>Languages</h3>
+            <span class="num">/ 03</span>
+          </div>
+          <div class="skill-list">
+            <span class="skill-chip" style="--i:0"><img loading="lazy" decoding="async" src="assets/skills/python.png" alt=""/>Python</span>
+            <span class="skill-chip" style="--i:1"><img loading="lazy" decoding="async" src="assets/skills/javascript.svg" alt=""/>JavaScript</span>
+            <span class="skill-chip" style="--i:2"><img loading="lazy" decoding="async" src="assets/skills/typescript.svg" alt=""/>TypeScript</span>
+            <span class="skill-chip" style="--i:3"><span class="g">SQL</span>SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-1">
+          <div class="skill-card-head violet">
+            <h3><span class="dot-icon"></span>LLM / Agent Frameworks</h3>
+            <span class="num">/ 05</span>
+          </div>
+          <div class="skill-list">
+            <span class="skill-chip" style="--i:0"><img loading="lazy" decoding="async" src="assets/skills/langchain.png" alt=""/>LangChain</span>
+            <span class="skill-chip" style="--i:1"><img loading="lazy" decoding="async" src="assets/skills/langgraph.png" alt=""/>LangGraph</span>
+            <span class="skill-chip" style="--i:2"><img loading="lazy" decoding="async" class="mono-ic" src="assets/skills/ollama.svg" alt=""/>Ollama</span>
+            <span class="skill-chip" style="--i:3"><img loading="lazy" decoding="async" src="assets/skills/googlegemini.svg" alt=""/>Gemini API</span>
+            <span class="skill-chip" style="--i:4"><span class="g">✎</span>Prompt Engineering</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-2">
+          <div class="skill-card-head mint">
+            <h3><span class="dot-icon"></span>Retrieval / RAG</h3>
+            <span class="num">/ 06</span>
+          </div>
+          <div class="skill-list">
+            <span class="skill-chip" style="--i:0"><img loading="lazy" decoding="async" src="assets/skills/chromadb.png" alt=""/>ChromaDB</span>
+            <span class="skill-chip" style="--i:1"><span class="g">Q</span>Qdrant</span>
+            <span class="skill-chip" style="--i:2"><span class="g">25</span>BM25</span>
+            <span class="skill-chip" style="--i:3"><span class="g">⊕</span>Hybrid (RRF)</span>
+            <span class="skill-chip" style="--i:4"><span class="g">↕</span>Cross-Encoder Rerank</span>
+            <span class="skill-chip" style="--i:5"><img loading="lazy" decoding="async" src="assets/skills/huggingface.svg" alt=""/>bge-large-en-v1.5 · BGE-M3</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-3">
+          <div class="skill-card-head amber">
+            <h3><span class="dot-icon"></span>Evaluation &amp; XAI</h3>
+            <span class="num">/ 03</span>
+          </div>
+          <div class="skill-list">
+            <span class="skill-chip" style="--i:0"><span class="g">R</span>RAGAS</span>
+            <span class="skill-chip" style="--i:1"><span class="g">⚖</span>LLM-as-judge</span>
+            <span class="skill-chip" style="--i:2"><img loading="lazy" decoding="async" src="assets/skills/pytorch.svg" alt=""/>Captum (XAI)</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-2">
+          <div class="skill-card-head rose">
+            <h3><span class="dot-icon"></span>Data Engineering</h3>
+            <span class="num">/ 04</span>
+          </div>
+          <div class="skill-list">
+            <span class="skill-chip" style="--i:0"><span class="g">{}</span>JSON pipelines</span>
+            <span class="skill-chip" style="--i:1"><span class="g">¶</span>PDF / DOCX / TXT</span>
+            <span class="skill-chip" style="--i:2"><span class="g">D</span>Docling</span>
+            <span class="skill-chip" style="--i:3"><span class="g">M</span>PyMuPDF</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-3">
+          <div class="skill-card-head">
+            <h3><span class="dot-icon"></span>Backend / DevOps</h3>
+            <span class="num">/ 07</span>
+          </div>
+          <div class="skill-list">
+            <span class="skill-chip" style="--i:0"><img loading="lazy" decoding="async" src="assets/skills/fastapi.png" alt=""/>FastAPI</span>
+            <span class="skill-chip" style="--i:1"><span class="g">⇄</span>REST API</span>
+            <span class="skill-chip" style="--i:2"><img loading="lazy" decoding="async" src="assets/skills/docker.png" alt=""/>Docker Compose</span>
+            <span class="skill-chip" style="--i:3"><img loading="lazy" decoding="async" src="assets/skills/postgresql.svg" alt=""/>PostgreSQL</span>
+            <span class="skill-chip" style="--i:4"><img loading="lazy" decoding="async" src="assets/skills/react.svg" alt=""/>React</span>
+            <span class="skill-chip" style="--i:5"><img loading="lazy" decoding="async" class="mono-ic" src="assets/skills/nextjs.svg" alt=""/>Next.js</span>
+            <span class="skill-chip" style="--i:6"><img loading="lazy" decoding="async" src="assets/skills/git.svg" alt=""/>Git</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="orbit-card reveal reveal-delay-2">
+        <div class="label-top">
+          <span>// CORE_LOOP</span>
+          <span style="color:var(--cyan)">● orbiting</span>
+        </div>
+        <div class="title-mid">Daily orbit</div>
+        <div class="orbit-stage">
+          <div class="orbit-ring r3"></div>
+          <div class="orbit-ring r2"></div>
+          <div class="orbit-ring r1"></div>
+          <div class="orbit-core">RAG</div>
+
+          <div class="orbit-group g1">
+            <div class="orbit-node" data-ring="0.55" data-angle="0"><span><img loading="lazy" decoding="async" src="assets/skills/python.png" alt=""/></span></div>
+            <div class="orbit-node" data-ring="0.55" data-angle="120"><span><img loading="lazy" decoding="async" src="assets/skills/langchain.png" alt=""/></span></div>
+            <div class="orbit-node" data-ring="0.55" data-angle="240"><span><img loading="lazy" decoding="async" class="mono-ic" src="assets/skills/ollama.svg" alt=""/></span></div>
+          </div>
+          <div class="orbit-group g2">
+            <div class="orbit-node" data-ring="0.78" data-angle="30"><span><img loading="lazy" decoding="async" src="assets/skills/fastapi.png" alt=""/></span></div>
+            <div class="orbit-node" data-ring="0.78" data-angle="102"><span><img loading="lazy" decoding="async" src="assets/skills/docker.png" alt=""/></span></div>
+            <div class="orbit-node" data-ring="0.78" data-angle="174"><span><img loading="lazy" decoding="async" src="assets/skills/chromadb.png" alt=""/></span></div>
+            <div class="orbit-node" data-ring="0.78" data-angle="246"><span><img loading="lazy" decoding="async" src="assets/skills/googlegemini.svg" alt=""/></span></div>
+            <div class="orbit-node" data-ring="0.78" data-angle="318"><span><img loading="lazy" decoding="async" src="assets/skills/huggingface.svg" alt=""/></span></div>
+          </div>
+          <div class="orbit-group g3">
+            <div class="orbit-node" data-ring="1.0" data-angle="15"><span><img loading="lazy" decoding="async" src="assets/skills/langgraph.png" alt=""/></span></div>
+            <div class="orbit-node" data-ring="1.0" data-angle="75"><span><img loading="lazy" decoding="async" src="assets/skills/postgresql.svg" alt=""/></span></div>
+            <div class="orbit-node" data-ring="1.0" data-angle="135"><span><img loading="lazy" decoding="async" src="assets/skills/react.svg" alt=""/></span></div>
+            <div class="orbit-node" data-ring="1.0" data-angle="195"><span><img loading="lazy" decoding="async" src="assets/skills/pytorch.svg" alt=""/></span></div>
+            <div class="orbit-node" data-ring="1.0" data-angle="255"><span><img loading="lazy" decoding="async" src="assets/skills/typescript.svg" alt=""/></span></div>
+            <div class="orbit-node" data-ring="1.0" data-angle="315"><span><img loading="lazy" decoding="async" src="assets/skills/git.svg" alt=""/></span></div>
+          </div>
+        </div>
+        <div class="label-top" style="margin-top:auto;">
+          <span>tools_in_motion = 14</span>
+          <span>local-first LLMs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ PROJECTS ================ -->
+<section id="projects" class="section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-tag"><span class="square"></span>03 / Selected work</div>
+        <h2>Three systems, <span class="gradient">measured end-to-end</span></h2>
+      </div>
+      <div class="section-meta">RAG · Multi-agent · NLP &amp; XAI</div>
+    </div>
+
+    <div class="projects-stack">
+      <!-- 01 · AURELIA -->
+      <article class="project-card tint-mint reveal">
+        <div class="project-img-wrap">
+          <span class="project-cat">Medical RAG · Multi-agent</span>
+          <span class="project-date">Nov 2026</span>
+          <span class="project-num">01</span>
+          <img loading="lazy" decoding="async" class="focus-right" src="assets/projects/aurelia-ui.png" alt="AURELIA web app — sign-in screen with the AURELIA jellyfish logo and feature list" />
+        </div>
+        <div class="project-body">
+          <h3>AURELIA<small>Multilingual Medical RAG &amp; Multi-Agent Health Assistant</small></h3>
+          <div class="project-metrics">
+            <div class="project-metric"><span class="v gradient">~3M</span><span class="l">Chunks on Qdrant</span></div>
+            <div class="project-metric"><span class="v gradient">3 agents</span><span class="l">Cross-checked OCR</span></div>
+            <div class="project-metric"><span class="v gradient">7 tools</span><span class="l">LangChain agent</span></div>
+          </div>
+          <ul class="project-feature-list">
+            <li>Multilingual (Vietnamese/Chinese) medical RAG with <b>BGE-M3 dense + sparse</b> hybrid search fused via RRF, returning citation-backed answers with a web-search fallback to trusted sources.</li>
+            <li><b>Multi-agent prescription reader</b>: Qwen2.5-VL, PaddleOCR + Qwen2.5 and Gemma3 run in parallel and cross-check field by field; disagreements are flagged for user confirmation.</li>
+            <li>Full-stack FastAPI + PostgreSQL + React with a propose → confirm workflow; all models run locally via Ollama.</li>
+          </ul>
+          <div class="project-tech">
+            <span>BGE-M3</span><span>Qdrant</span><span>LangChain</span><span>Qwen2.5-VL</span><span>PaddleOCR</span><span>FastAPI</span><span>PostgreSQL</span><span>React</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/deckardLong/medical-multi-agent" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+              GitHub <span class="arr">↗</span>
+            </a>
+            <a class="project-link demo" href="https://medical-multi-agent.vercel.app" target="_blank" rel="noopener">
+              <span class="live"></span> Live demo <span class="arr">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 · Research Paper Assistant -->
+      <article class="project-card tint-violet reveal">
+        <div class="project-img-wrap">
+          <span class="project-cat">RAG · Retrieval tuning</span>
+          <span class="project-date">Aug 2026</span>
+          <span class="project-num">02</span>
+          <img loading="lazy" decoding="async" src="assets/projects/research-ui.png" alt="Research Paper Assistant chat UI answering a question about BERT attention with cited references" />
+        </div>
+        <div class="project-body">
+          <h3>Research Paper Assistant<small>RAG Retrieval Tuning &amp; Evaluation Pipeline</small></h3>
+          <div class="project-metrics">
+            <div class="project-metric"><span class="v gradient">101,708</span><span class="l">Chunks</span></div>
+            <div class="project-metric"><span class="v gradient">2,267</span><span class="l">arXiv papers</span></div>
+            <div class="project-metric"><span class="v gradient">RAGAS</span><span class="l">Auto eval</span></div>
+          </div>
+          <ul class="project-feature-list">
+            <li>Retrieval tuning experiments: <b>section-aware chunking</b>, embedding choice (bge-large-en-v1.5) and hybrid ranking — BM25 + dense fused via RRF + cross-encoder reranking.</li>
+            <li><b>Automated evaluation benchmark</b> with RAGAS (faithfulness, answer relevancy, context precision/recall) and an LLM-as-judge setup against ground-truth samples.</li>
+            <li>Multi-path LangGraph workflows (single-paper lookup, comparison, trend analysis) with a self-corrective retrieve → rerank → grade → retry loop; served via FastAPI + Ollama/Qwen2.5.</li>
+          </ul>
+          <div class="project-tech">
+            <span>LangGraph</span><span>bge-large-en-v1.5</span><span>BM25</span><span>RRF</span><span>Cross-Encoder</span><span>RAGAS</span><span>FastAPI</span><span>Ollama</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/deckardLong/research-paper-assistant" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+              GitHub <span class="arr">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 · Vietnamese AI Text Detector -->
+      <article class="project-card tint-cyan reveal">
+        <div class="project-img-wrap">
+          <span class="project-cat">NLP · Explainability</span>
+          <span class="project-date">Jul 2026</span>
+          <span class="project-num">03</span>
+          <img loading="lazy" decoding="async" src="assets/projects/detector-xai.png" alt="Vietnamese AI text detector showing a human-vs-AI score bar and word-level attribution highlights" />
+        </div>
+        <div class="project-body">
+          <h3>Vietnamese AI Text Detector<small>Model Evaluation &amp; Explainability</small></h3>
+          <div class="project-metrics">
+            <div class="project-metric"><span class="v gradient">93%</span><span class="l">Accuracy</span></div>
+            <div class="project-metric"><span class="v gradient">0.93</span><span class="l">F1-score</span></div>
+            <div class="project-metric"><span class="v gradient">Word-level</span><span class="l">Attribution</span></div>
+          </div>
+          <ul class="project-feature-list">
+            <li>Fine-tuned <b>BamiBERT</b> for human- vs. AI-generated Vietnamese text classification — 93% accuracy, F1 0.93.</li>
+            <li>Explainability &amp; grounding checks via <b>Integrated Gradients (Captum)</b> for word-level attribution.</li>
+            <li>Grounded natural-language explanations of each prediction generated through the Gemini API.</li>
+          </ul>
+          <div class="project-tech">
+            <span>BamiBERT</span><span>PyTorch</span><span>Transformers</span><span>Captum</span><span>Gemini API</span><span>FastAPI</span><span>React</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/deckardLong/ai-content-detection" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+              GitHub <span class="arr">↗</span>
+            </a>
+            <a class="project-link demo" href="https://ai-content-detection.vercel.app" target="_blank" rel="noopener">
+              <span class="live"></span> Live demo <span class="arr">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================ EDUCATION & HONORS ================ -->
+<section id="education" class="section-pad" style="padding-top:40px;">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-tag"><span class="square"></span>04 / Education &amp; honors</div>
+        <h2>Formal training, <span class="gradient">always learning</span></h2>
+      </div>
+      <div class="section-meta">2023 – 2027</div>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <span class="badge">ACTIVE</span>
+        <div class="edu-short">BSc · CS</div>
+        <h3>Bachelor of Science in Computer Science</h3>
+        <div class="inst">Ho Chi Minh City Open University (HCMOU)</div>
+        <div class="meta">
+          <span>OCT 2023 – EXPECTED OCT 2027</span>
+          <span>Ho Chi Minh City, Vietnam</span>
+        </div>
+        <div class="edu-progress" aria-hidden="true"><span style="--p: 76%"></span></div>
+      </div>
+
+      <div class="edu-card reveal reveal-delay-1">
+        <span class="badge amber">HONOR</span>
+        <div class="edu-short">Merit</div>
+        <h3>Academic Merit Scholarship</h3>
+        <div class="inst">HCMOU — awarded for 2 semesters</div>
+        <div class="meta">
+          <span>MARCH 2026</span>
+        </div>
+      </div>
+
+      <div class="edu-card reveal reveal-delay-2">
+        <span class="badge">CERT</span>
+        <div class="edu-short">SIC 2025</div>
+        <h3>Samsung Innovation Campus 2025</h3>
+        <div class="inst">Certificate of Completion</div>
+        <div class="meta">
+          <span>2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ CONTACT ================ -->
+<section id="contact" class="section-pad" style="padding-top:40px;">
+  <div class="container">
+    <div class="contact-card reveal">
+      <div class="availability">
+        <span class="ring"></span>
+        OPEN TO AI ENGINEER INTERNSHIPS
+      </div>
+      <h2>Let's build AI that's <em>grounded.</em></h2>
+      <p>Working on RAG, agents or LLM evaluation? I'd love to hear about the problem and help ship it.</p>
+      <div class="contact-meta">
+        <div class="item"><span class="v">Ho Chi Minh City</span><span class="l">Based in</span></div>
+        <div class="item"><span class="v mint">Internship</span><span class="l">Looking for</span></div>
+        <div class="item"><span class="v">Onsite · Hybrid · Remote</span><span class="l">Open to</span></div>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:gianglong311005@gmail.com">
+          gianglong311005@gmail.com
+          <span class="btn-arrow">↗</span>
+        </a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/nguyen-long-280090321/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/deckardLong" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================ FOOTER ================ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="signature">
+      <span class="ping"></span>
+      <span>© <span id="year">2026</span> NGUYEN HO GIANG LONG · HO CHI MINH CITY</span>
+    </div>
+    <a class="back-top" href="#top">BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
